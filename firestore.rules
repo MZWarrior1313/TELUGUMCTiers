@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /players/{playerId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /applications/{applicationId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['uid','mcName','edition','platform','kit','details','status','createdAt'])
+        && request.resource.data.mcName is string
+        && request.resource.data.mcName.size() >= 2
+        && request.resource.data.mcName.size() <= 32
+        && request.resource.data.edition in ['Java','Bedrock']
+        && request.resource.data.platform in ['PC','Mobile']
+        && request.resource.data.kit in ['Sword','Axe','Mace','Spear','Crystal']
+        && request.resource.data.details is string
+        && request.resource.data.details.size() <= 500;
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','username','usernameLower','createdAt','updatedAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /admins/{adminId} {
+      allow read: if signedIn() && request.auth.uid == adminId;
+      allow write: if false;
+    }
+  }
+}
