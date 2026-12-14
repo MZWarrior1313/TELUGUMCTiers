@@ -30,6 +30,52 @@ body{background:radial-gradient(ellipse at 12% 0%,#153c68 0,transparent 34%),rad
 .field{background:#080f1c}.tablewrap{box-shadow:0 12px 38px #0003}tbody tr:hover{background:#14243a}
 .tier{color:#ffd36b;text-shadow:0 0 18px #ffd36b22}.tab.active{background:linear-gradient(120deg,#1d5d91,#245b72);border-color:#63b8ef}
 @media(max-width:760px){.hero{padding-top:48px}.section{margin:34px 0}}
+
+/* Compact UI refinement — presentation only; application logic and Firebase flows unchanged */
+.nav{height:62px;gap:14px}
+.navlinks{gap:7px}
+.btn{padding:8px 12px;border-radius:9px;font-size:13px}
+.hero{padding:42px 0 24px}
+.hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.04;letter-spacing:-1.7px;margin:10px 0}
+.hero p{font-size:15px;line-height:1.65;max-width:590px;margin:12px 0}
+.eyebrow{font-size:11px;letter-spacing:1.6px}
+.chips{gap:7px;margin:15px 0}
+.chip{padding:6px 9px;font-size:10px;letter-spacing:.25px}
+.stats{gap:10px;margin:18px 0 22px}
+.stat{padding:13px 15px;border-radius:12px}
+.stat strong{font-size:23px;line-height:1.2}
+.stat small{font-size:12px}
+.section{margin:32px 0}
+.sectionhead{margin-bottom:12px}
+.section h2{font-size:20px}
+.grid{gap:10px}
+.modecard{padding:14px;border-radius:12px}
+.modecard h3{font-size:15px}
+.modecard p{margin:8px 0 0}
+.tablewrap{border-radius:11px}
+th,td{padding:11px 13px}
+.footer{margin-top:42px;padding:20px 0}
+.card{padding:16px;border-radius:13px}
+.modalbox{border-radius:14px}
+@media(max-width:760px){
+ .nav{min-height:58px;padding:8px 0;gap:8px}
+ .hero{padding:34px 0 20px}
+ .hero h1{font-size:clamp(32px,7vw,44px);letter-spacing:-1.2px}
+ .section{margin:27px 0}
+}
+@media(max-width:460px){
+ .wrap{padding:0 13px}
+ .nav{align-items:center}
+ .brand{font-size:16px;padding-top:0}
+ .navlinks{gap:5px}
+ .navlinks .btn{padding:7px 8px;font-size:11px}
+ .stats{gap:6px}
+ .stat{padding:10px 8px}
+ .stat strong{font-size:19px}
+ .stat small{font-size:10px}
+ .chip{font-size:9px;padding:5px 7px}
+}
+
 </style>
 </head>
 <body>
